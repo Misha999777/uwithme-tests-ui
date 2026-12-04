@@ -3,7 +3,7 @@ import { useEffect } from 'react'
 import { useNavigate, useSearchParams } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 import { skipToken } from '@reduxjs/toolkit/query'
-import { Alert } from 'react-bootstrap'
+import { Alert, AlertTitle, Container } from '@mui/material'
 
 import { useFetchTestSessionQuery } from '../../store/session/sessionApiSlice'
 import { selectTestId } from '../../store/session/sessionSlice'
@@ -27,13 +27,12 @@ export default function Begin() {
 
   if (!testId || isError) {
     return (
-      <Alert variant="danger">
-        <Alert.Heading>Помилка</Alert.Heading>
-        <p>
+      <Container maxWidth="sm">
+        <Alert severity="error">
+          <AlertTitle>Помилка</AlertTitle>
           Тест не обрано, якщо ви хочете пройти тест - перейдіть за посиланням, котре вам надав викладач
-        </p>
-        <hr />
-      </Alert>
+        </Alert>
+      </Container>
     )
   }
 
@@ -43,23 +42,21 @@ export default function Begin() {
 
   if (currentData.elapsedTime > currentData.durationMinutes) {
     return (
-      <Alert variant="danger">
-        <Alert.Heading>Помилка</Alert.Heading>
-        <p>
+      <Container maxWidth="sm">
+        <Alert severity="error">
+          <AlertTitle>Помилка</AlertTitle>
           Ви не завершили тест вчасно, зв'яжіться з викладачем.
-        </p>
-        <hr />
-      </Alert>
+        </Alert>
+      </Container>
     )
   } else {
     return (
-      <Alert variant="success">
-        <Alert.Heading>Дякуємо</Alert.Heading>
-        <p>
+      <Container maxWidth="sm">
+        <Alert severity="success">
+          <AlertTitle>Дякуємо</AlertTitle>
           Результати тесту збережено
-        </p>
-        <hr />
-      </Alert>
+        </Alert>
+      </Container>
     )
   }
 }

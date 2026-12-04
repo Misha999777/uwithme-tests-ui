@@ -1,21 +1,17 @@
 import { Fragment } from 'react'
 
-import { SyncLoader } from 'react-spinners'
-
-import styles from '../../styles/Loader.module.css'
+import { Backdrop, CircularProgress } from '@mui/material'
 
 export default function LoadingIndicator({ loading = true, children = null }) {
-
-  const loader = (
-    <div className={styles.overlay}>
-      <SyncLoader color="#FFFFFF" />
-    </div>
-  )
-
   return (
     <Fragment>
       {children}
-      {loading && loader}
+      <Backdrop
+        open={loading}
+        sx={{ color: 'common.white', zIndex: theme => theme.zIndex.modal + 1 }}
+      >
+        <CircularProgress color="inherit" />
+      </Backdrop>
     </Fragment>
   )
 }

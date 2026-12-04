@@ -1,9 +1,9 @@
-import { Fragment } from 'react'
-
 import { useDispatch, useSelector } from 'react-redux'
 import { skipToken } from '@reduxjs/toolkit/query'
 import { useNavigate } from 'react-router-dom'
-import { Button, Table } from 'react-bootstrap'
+import { Button, Card, CardHeader, IconButton, Table, TableBody, TableCell, TableHead, TableRow } from '@mui/material'
+import AddIcon from '@mui/icons-material/Add'
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined'
 
 import { selectTestId, testsActions } from '../../store/tests/testsSlice'
 import { useDeleteQuestionMutation, useFetchQuestionsQuery } from '../../store/tests/testsApiSlice'
@@ -18,51 +18,56 @@ export default function QuestionList() {
   const [deleteQuestion] = useDeleteQuestionMutation()
 
   const questions = currentData?.map(item => (
-    <tr
+    <TableRow
+      hover
       key={item.id}
       onClick={() => {
         dispatch(testsActions.questionSelected(item.id))
         navigate('/question')
       }}
     >
-      <td>
+      <TableCell>
         {item.text}
-      </td>
-      <td className="text-center">
-        <Button
-          variant="red"
-          className="mt-1"
+      </TableCell>
+      <TableCell align="right">
+        <IconButton
+          color="error"
           onClick={(event) => {
             event.stopPropagation()
             deleteQuestion({ testId: selectedTestId, questionId: item.id })
           }}
         >
-          ✕
-        </Button>
-      </td>
-    </tr>
+          <DeleteOutlineIcon />
+        </IconButton>
+      </TableCell>
+    </TableRow>
   ))
 
   return (
-    <Fragment>
-      <Button
-        variant="purple"
-        onClick={() => {
-          dispatch(testsActions.questionSelected(null))
-          navigate('/question')
-        }}
-      >
-        Додати питання
-      </Button>
-      <Table bordered hover className="mt-3">
-        <thead>
-          <tr>
-            <th className="col-10">Текст питання</th>
-            <th className="col-2">Дії</th>
-          </tr>
-        </thead>
-        <tbody>{questions}</tbody>
+    <Card>
+      <CardHeader
+        title="Питання"
+        action={(
+          <Button
+            startIcon={<AddIcon />}
+            onClick={() => {
+              dispatch(testsActions.questionSelected(null))
+              navigate('/question')
+            }}
+          >
+            Додати питання
+          </Button>
+        )}
+      />
+      <Table>
+        <TableHead>
+          <TableRow>
+            <TableCell>Текст питання</TableCell>
+            <TableCell align="right">Дії</TableCell>
+          </TableRow>
+        </TableHead>
+        <TableBody>{questions}</TableBody>
       </Table>
-    </Fragment>
+    </Card>
   )
 }

@@ -19,6 +19,7 @@ export const testsSlice = createSlice({
     },
     testSelected: (state, { payload }) => {
       state.selectedTestId = payload
+      state.isMenuOpened = false
     },
     questionSelected: (state, { payload }) => {
       state.selectedQuestionId = payload

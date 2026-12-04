@@ -4,29 +4,32 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "start": "vite",
+    "dev": "vite",
     "build": "vite build",
     "preview": "vite preview"
   },
   "dependencies": {
-    "@reduxjs/toolkit": "^2.13.0",
-    "@uiw/react-md-editor": "^4.1.6",
-    "bootstrap": "^5.3.8",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
+    "@mui/icons-material": "^9.6.0",
+    "@mui/material": "^9.6.0",
+    "@reduxjs/toolkit": "^2.16.0",
+    "@uiw/react-md-editor": "^4.2.6",
     "react": "^19.3.1",
-    "react-bootstrap": "^2.10.10",
-    "react-countdown": "^2.3.6",
     "react-dom": "^19.3.1",
     "react-markdown": "^10.1.0",
     "react-redux": "^9.3.1",
-    "react-router-dom": "^7.18.5",
-    "react-spinners": "^0.17.1",
+    "react-router-dom": "^7.18.7",
     "rehype-highlight": "^7.0.2",
     "rehype-katex": "^7.0.1",
     "remark-gfm": "^4.0.1",
     "remark-math": "^6.0.0"
   },
   "devDependencies": {
-    "@vitejs/plugin-react": "^6.1.2",
-    "vite": "^8.3.5"
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.1"
+  },
+  "overrides": {
+    "katex": "^0.19.1"
   }
 }

@@ -1,42 +1,48 @@
 import { useDispatch } from 'react-redux'
 import { useLocation } from 'react-router-dom'
-import { Button, Nav, Navbar } from 'react-bootstrap'
+import { AppBar, Button, IconButton, Toolbar, useMediaQuery } from '@mui/material'
+import LogoutIcon from '@mui/icons-material/Logout'
+import MenuIcon from '@mui/icons-material/Menu'
 
 import { testsActions } from '../../store/tests/testsSlice'
 import { sessionActions } from '../../store/session/sessionSlice'
-import { useWindowSize } from '../../hooks/useWindowSize'
 import { authService } from '../../service/authService'
 
 import logo from '../../assets/logo512.png'
-import styles from '../../styles/Header.module.css'
 
 export default function Header() {
   const dispatch = useDispatch()
   const { pathname } = useLocation()
-  const [width] = useWindowSize()
+  const isDesktop = useMediaQuery(theme => theme.breakpoints.up('md'), { noSsr: true })
 
   return (
-    <Nav className={`ps-3 pe-3 navbar ${styles.toolbar}`}>
-      {width < 767 && pathname !== '/start' ? (
-        <Navbar.Toggle
-          onClick={() => dispatch(testsActions.menuToggled())}
-        />
-      ) : (
-        <img
-          alt="logo"
-          src={logo}
-          height="40px"
-        />
-      )}
-      <Button
-        variant="purple"
-        onClick={() => {
-          dispatch(sessionActions.sessionEnded())
-          authService.logout()
-        }}
-      >
-        Вийти
-      </Button>
-    </Nav>
+    <AppBar position="sticky" color="inherit" elevation={1}>
+      <Toolbar>
+        {!isDesktop && pathname !== '/start' ? (
+          <IconButton
+            edge="start"
+            onClick={() => dispatch(testsActions.menuToggled())}
+          >
+            <MenuIcon />
+          </IconButton>
+        ) : (
+          <img
+            alt="logo"
+            src={logo}
+            height="40px"
+          />
+        )}
+        <Button
+          sx={{ ml: 'auto' }}
+          startIcon={<LogoutIcon />}
+          onClick={() => {
+            dispatch(sessionActions.sessionEnded())
+            authService.logout()
+          }}
+        >
+          Вийти
+        </Button>
+      </Toolbar>
+    </AppBar>
   )
 }

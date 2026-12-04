@@ -3,8 +3,10 @@ import React, { lazy, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
 import { Provider } from 'react-redux'
+import { CssBaseline, ThemeProvider } from '@mui/material'
 
 import { store } from './store/store'
+import { theme } from './theme'
 import { authService } from './service/authService'
 import LoadingIndicator from './components/common/LoadingIndicator'
 import App from './App'
@@ -50,10 +52,13 @@ const root = createRoot(document.getElementById('root'))
 
 root.render(
   <React.StrictMode>
-    <Provider store={store}>
-      <Suspense fallback={<LoadingIndicator />}>
-        <RouterProvider router={router} />
-      </Suspense>
-    </Provider>
+    <ThemeProvider theme={theme}>
+      <CssBaseline />
+      <Provider store={store}>
+        <Suspense fallback={<LoadingIndicator />}>
+          <RouterProvider router={router} />
+        </Suspense>
+      </Provider>
+    </ThemeProvider>
   </React.StrictMode>,
 )

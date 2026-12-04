@@ -36,7 +36,7 @@ npm install
 6. Start the UI using:
 
 ```shell
-npm start
+npm run dev
 ```
 
 7. Open the UI at [http://localhost:4180](http://localhost:4180).

@@ -1,6 +1,5 @@
-import { Button, Pagination } from 'react-bootstrap'
-
-import styles from '../../styles/Paging.module.css'
+import { Button, Chip, Stack } from '@mui/material'
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
 
 export default function Paging({ result, questions, selectedQuestion, userAnswersByQuestionId, onQuestionSelected }) {
 
@@ -14,11 +13,11 @@ export default function Paging({ result, questions, selectedQuestion, userAnswer
     return questions[index + 1]
   })()
 
-  function getClass(question) {
+  function getColor(question) {
     const userAnswers = userAnswersByQuestionId?.[question.id]
 
     if (!result) {
-      return userAnswers?.length ? 'answered' : 'wrong'
+      return userAnswers?.length ? 'success' : 'error'
     }
 
     const correctAnswers = question.answers
@@ -27,34 +26,33 @@ export default function Paging({ result, questions, selectedQuestion, userAnswer
     const isCorrect = correctAnswers.length === userAnswers?.length
       && correctAnswers.every(answer => userAnswers?.includes(answer))
 
-    return isCorrect ? 'answered' : 'wrong'
+    return isCorrect ? 'success' : 'error'
   }
 
   const listItems = questions?.map((item, id) => (
-    <Pagination.Item
+    <Chip
       key={item.id}
-      active={selectedQuestion?.id === item.id}
+      label={id + 1}
+      color={getColor(item)}
+      variant={selectedQuestion?.id === item.id ? 'filled' : 'outlined'}
       onClick={() => onQuestionSelected(item)}
-    >
-      <div className={getClass(item)}>
-        {id + 1}
-      </div>
-    </Pagination.Item>
+    />
   ))
 
   return (
-    <div className="mt-5 text-center">
+    <Stack spacing={3} sx={{ alignItems: 'center' }}>
       {nextQuestion && (
         <Button
-          variant="purple"
+          variant="contained"
+          endIcon={<ArrowForwardIcon />}
           onClick={() => onQuestionSelected(nextQuestion)}
         >
           Наступне питання
         </Button>
       )}
-      <Pagination className={`flex-wrap justify-content-center mt-3 ${styles.pagination}`}>
+      <Stack direction="row" spacing={1} useFlexGap sx={{ flexWrap: 'wrap', justifyContent: 'center' }}>
         {listItems}
-      </Pagination>
-    </div>
+      </Stack>
+    </Stack>
   )
 }

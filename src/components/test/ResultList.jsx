@@ -2,12 +2,11 @@ import { useNavigate } from 'react-router-dom'
 
 import { useDispatch, useSelector } from 'react-redux'
 import { skipToken } from '@reduxjs/toolkit/query'
-import { Button, Table } from 'react-bootstrap'
+import { Card, CardHeader, IconButton, Table, TableBody, TableCell, TableHead, TableRow } from '@mui/material'
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined'
 
 import { selectTestId, testsActions } from '../../store/tests/testsSlice'
 import { useDeleteResultMutation, useFetchResultsQuery } from '../../store/tests/testsApiSlice'
-
-import styles from '../../styles/Test.module.css'
 
 export default function ResultList() {
   const dispatch = useDispatch()
@@ -19,48 +18,51 @@ export default function ResultList() {
   const [deleteResult] = useDeleteResultMutation()
 
   const testSessions = currentData?.map(item => (
-    <tr
+    <TableRow
+      hover
       key={item.id}
       onClick={() => {
         dispatch(testsActions.resultSelected(item))
         navigate('/result')
       }}
     >
-      <td>
+      <TableCell>
         {item.userName}
-      </td>
-      <td>
-        {item.score}
-      </td>
-      <td style={{ color: item.elapsedTime > item.durationMinutes ? 'red' : '' }}>
+      </TableCell>
+      <TableCell>
+        {Math.round(item.score)}
+      </TableCell>
+      <TableCell sx={{ color: item.elapsedTime > item.durationMinutes ? 'error.main' : undefined }}>
         {item.elapsedTime}
-      </td>
-      <td className="text-center">
-        <Button
-          variant="red"
-          className="mt-1"
+      </TableCell>
+      <TableCell align="right">
+        <IconButton
+          color="error"
           onClick={(event) => {
             event.stopPropagation()
             deleteResult({ testId: selectedTestId, sessionId: item.id })
           }}
         >
-          ✕
-        </Button>
-      </td>
-    </tr>
+          <DeleteOutlineIcon />
+        </IconButton>
+      </TableCell>
+    </TableRow>
   ))
 
   return (
-    <Table bordered hover>
-      <thead>
-        <tr>
-          <th className="col-6">Імʼя</th>
-          <th className={`col-2 ${styles.detail}`}>Бал</th>
-          <th className={`col-2 ${styles.detail}`}>Час</th>
-          <th className="col-2">Дії</th>
-        </tr>
-      </thead>
-      <tbody>{testSessions}</tbody>
-    </Table>
+    <Card>
+      <CardHeader title="Результати" />
+      <Table>
+        <TableHead>
+          <TableRow>
+            <TableCell>Імʼя</TableCell>
+            <TableCell>Бал</TableCell>
+            <TableCell>Час</TableCell>
+            <TableCell align="right">Дії</TableCell>
+          </TableRow>
+        </TableHead>
+        <TableBody>{testSessions}</TableBody>
+      </Table>
+    </Card>
   )
 }

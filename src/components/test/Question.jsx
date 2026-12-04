@@ -3,7 +3,22 @@ import { useEffect, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 import { skipToken } from '@reduxjs/toolkit/query'
-import { Accordion, Button, Form } from 'react-bootstrap'
+import {
+  Accordion,
+  AccordionDetails,
+  AccordionSummary,
+  Button,
+  Card,
+  CardContent,
+  CardHeader,
+  Checkbox,
+  FormControlLabel,
+  FormHelperText,
+  Stack,
+  TextField,
+  Typography
+} from '@mui/material'
+import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
 
 import { selectQuestionId, selectTestId } from '../../store/tests/testsSlice'
 import { useFetchQuestionQuery, useSaveQuestionMutation } from '../../store/tests/testsApiSlice'
@@ -24,6 +39,7 @@ export default function Question() {
 
   const [answers, setAnswers] = useState([])
   const [text, setText] = useState('')
+  const [showErrors, setShowErrors] = useState(false)
   const nextIdRef = useRef(0)
 
   useEffect(() => {
@@ -49,36 +65,53 @@ export default function Question() {
     setAnswers(copy)
   }
 
+  const isBlank = answer => answer.text != null && !answer.text.trim()
+
   const answersToRender = [...answers, { id: nextIdRef.current }].map((answer, i) => (
-    <Accordion.Item key={answer.id} eventKey={answer.id}>
-      <Accordion.Header>
-        <div className={answer.correct ? 'answered' : ''}>
-          {answer.text ?? 'Додати варіант відповіді'}
-        </div>
-      </Accordion.Header>
-      <Accordion.Body>
-        <Form.Group>
-          <Form.Control
-            as="textarea"
-            value={answer.text ?? ''}
-            onChange={e => answerSelected(i, 'text', e.target.value)}
-          />
-          <Form.Check
-            label="Правильна"
-            checked={answer.correct}
-            onChange={() => answerSelected(i, 'correct', !answer.correct)}
-          />
-        </Form.Group>
-      </Accordion.Body>
-    </Accordion.Item>
+    <Accordion key={answer.id} variant="outlined">
+      <AccordionSummary expandIcon={<ExpandMoreIcon />}>
+        <Typography
+          color={showErrors && isBlank(answer)
+            ? 'error'
+            : answer.correct ? 'success' : answer.text == null || isBlank(answer) ? 'textSecondary' : undefined}
+        >
+          {isBlank(answer) ? 'Порожня відповідь' : answer.text ?? 'Додати варіант відповіді'}
+        </Typography>
+      </AccordionSummary>
+      <AccordionDetails>
+        <TextField
+          fullWidth
+          multiline
+          label="Текст відповіді"
+          value={answer.text ?? ''}
+          error={showErrors && isBlank(answer)}
+          helperText={showErrors && isBlank(answer) && 'Відповідь не може бути порожньою'}
+          onChange={e => answerSelected(i, 'text', e.target.value)}
+        />
+        <FormControlLabel
+          label="Правильна"
+          control={(
+            <Checkbox
+              checked={answer.correct ?? false}
+              onChange={() => answerSelected(i, 'correct', !answer.correct)}
+            />
+          )}
+        />
+      </AccordionDetails>
+    </Accordion>
   ))
 
   return (
-    <Form
+    <Card
+      component="form"
       autoComplete="off"
       noValidate
       onSubmit={(event) => {
         event.preventDefault()
+        setShowErrors(true)
+        if (!text.trim() || answers.some(isBlank)) {
+          return
+        }
         saveQuestion({
           testId: selectedTestId,
           question: {
@@ -90,24 +123,33 @@ export default function Question() {
         navigate('/admin')
       }}
     >
-      <Form.Label className="w-100 text-center">
-        Питання
-      </Form.Label>
-      <MarkdownEditor
-        value={text}
-        onChange={text => setText(text)}
-      />
-      <Accordion>
-        {answersToRender}
-      </Accordion>
-      <br />
-      <Button
-        variant="purple"
-        className="mb-3 btn-primary"
-        type="submit"
-      >
-        Зберегти
-      </Button>
-    </Form>
+      <CardHeader title="Питання" />
+      <CardContent>
+        <Stack spacing={3}>
+          <div>
+            <MarkdownEditor
+              value={text}
+              onChange={text => setText(text)}
+            />
+            {showErrors && !text.trim() && (
+              <FormHelperText error>
+                Введіть текст питання
+              </FormHelperText>
+            )}
+          </div>
+          <div>
+            {answersToRender}
+          </div>
+          <div>
+            <Button
+              variant="contained"
+              type="submit"
+            >
+              Зберегти
+            </Button>
+          </div>
+        </Stack>
+      </CardContent>
+    </Card>
   )
 }

@@ -1,14 +1,13 @@
-import { Fragment, useState } from 'react'
+import { useState } from 'react'
 
 import { useNavigate } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
-import { Button, ListGroup, Toast } from 'react-bootstrap'
+import { Alert, Button, Card, List, ListItemButton, ListItemText, Snackbar, Stack } from '@mui/material'
+import AddIcon from '@mui/icons-material/Add'
+import LinkIcon from '@mui/icons-material/Link'
 
 import { useFetchTestsQuery } from '../../store/tests/testsApiSlice'
 import { selectTestId, testsActions } from '../../store/tests/testsSlice'
-
-import logo from '../../assets/logo32.png'
-import styles from '../../styles/Menu.module.css'
 
 export default function TestSelector() {
   const dispatch = useDispatch()
@@ -36,65 +35,59 @@ export default function TestSelector() {
   }
 
   const listItems = data?.map(item => (
-    <ListGroup.Item
-      className="text-center"
+    <ListItemButton
       key={item.name}
-      action
+      selected={item.id === selectedTestId}
       onClick={() => {
-        dispatch(testsActions.menuToggled())
         dispatch(testsActions.testSelected(item.id))
         navigate('/admin')
       }}
     >
-      {item.name}
-    </ListGroup.Item>
+      <ListItemText primary={item.name} />
+    </ListItemButton>
   ))
 
   return (
-    <Fragment>
-      <div className="pb-3 text-center">
-        <Button
-          variant="purple"
-          onClick={() => copyTestUrl()}
-        >
-          Створити посилання
-        </Button>
-      </div>
-      <div className="pb-3 text-center">
-        <Button
-          variant="purple"
-          onClick={() => {
-            dispatch(testsActions.testSelected(null))
-          }}
-        >
-          Додати тест
-        </Button>
-      </div>
-      <ListGroup className="border w-100">
-        {listItems}
-      </ListGroup>
-      <Toast
-        className={`position-fixed bottom-0 end-0 m-3 ${styles.toast}`}
-        show={show}
-        delay={3000}
-        autohide
+    <Stack spacing={2}>
+      <Button
+        fullWidth
+        variant="contained"
+        startIcon={<LinkIcon />}
+        disabled={!selectedTestId}
+        onClick={() => copyTestUrl()}
+      >
+        Створити посилання
+      </Button>
+      <Button
+        fullWidth
+        variant="outlined"
+        startIcon={<AddIcon />}
+        onClick={() => {
+          dispatch(testsActions.testSelected(null))
+          navigate('/admin')
+        }}
+      >
+        Додати тест
+      </Button>
+      <Card>
+        <List disablePadding>
+          {listItems}
+        </List>
+      </Card>
+      <Snackbar
+        open={show}
+        autoHideDuration={3000}
+        anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
         onClose={() => setShow(false)}
       >
-        <Toast.Header>
-          <img
-            src={logo}
-            height="20px"
-            className="me-2"
-            alt="logo"
-          />
-          <strong className="me-auto">
-            Система тестування
-          </strong>
-        </Toast.Header>
-        <Toast.Body className="text-center">
+        <Alert
+          severity="success"
+          variant="filled"
+          onClose={() => setShow(false)}
+        >
           Посилання скопійовано
-        </Toast.Body>
-      </Toast>
-    </Fragment>
+        </Alert>
+      </Snackbar>
+    </Stack>
   )
 }

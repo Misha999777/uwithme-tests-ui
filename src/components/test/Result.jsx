@@ -1,8 +1,9 @@
-import { Fragment, useEffect } from 'react'
+import { useEffect } from 'react'
 
 import { useDispatch, useSelector } from 'react-redux'
 import { skipToken } from '@reduxjs/toolkit/query'
 import { useNavigate } from 'react-router-dom'
+import { Stack } from '@mui/material'
 
 import { selectResultId, selectResultQuestionId, selectTestId, testsActions } from '../../store/tests/testsSlice'
 import { useFetchResultQuery } from '../../store/tests/testsApiSlice'
@@ -33,7 +34,7 @@ export default function Result() {
     ?.find(question => question.id === selectedQuestionId)
 
   return (
-    <Fragment>
+    <Stack spacing={4}>
       <QuestionViewer
         result
         question={selectedQuestion}
@@ -46,6 +47,6 @@ export default function Result() {
         userAnswersByQuestionId={currentData?.userAnswersByQuestionId}
         onQuestionSelected={question => dispatch(testsActions.resultQuestionSelected(question.id))}
       />
-    </Fragment>
+    </Stack>
   )
 }

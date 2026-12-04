@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 
 import { Outlet, useLocation, useNavigate } from 'react-router-dom'
 import { useSelector } from 'react-redux'
+import { Box, Container, Stack } from '@mui/material'
 
 import { selectAdminLoading } from './store/tests/testsApiSlice'
 import { selectSessionLoading } from './store/session/sessionApiSlice'
@@ -9,9 +10,6 @@ import { authService, hasAdminRole } from './service/authService'
 import LoadingIndicator from './components/common/LoadingIndicator'
 import Header from './components/navigation/Header'
 import Menu from './components/navigation/Menu'
-
-import 'bootstrap/dist/css/bootstrap.css'
-import './styles/App.css'
 
 export default function App() {
   const navigate = useNavigate()
@@ -42,15 +40,14 @@ export default function App() {
   return (
     <LoadingIndicator loading={isLoading}>
       <Header />
-      <div className="row w-100 m-0 pt-5">
-        <div className="col">
+      <Container maxWidth="xl" sx={{ py: 4 }}>
+        <Stack direction="row" spacing={4}>
           {shouldShowMenu && <Menu />}
-        </div>
-        <div className="col-12 col-md-8 col-lg-9">
-          {shouldShowMenu && <Outlet />}
-        </div>
-        {!shouldShowMenu && <Outlet />}
-      </div>
+          <Box sx={{ flexGrow: 1, minWidth: 0 }}>
+            <Outlet />
+          </Box>
+        </Stack>
+      </Container>
     </LoadingIndicator>
   )
 }

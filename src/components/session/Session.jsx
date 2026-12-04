@@ -1,8 +1,9 @@
-import { Fragment, useEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 
 import { useDispatch, useSelector } from 'react-redux'
 import { skipToken } from '@reduxjs/toolkit/query'
 import { useNavigate } from 'react-router-dom'
+import { Stack } from '@mui/material'
 
 import { selectAnswers, selectQuestionId, selectTestId, sessionActions } from '../../store/session/sessionSlice'
 import { useFetchTestSessionQuery } from '../../store/session/sessionApiSlice'
@@ -34,7 +35,7 @@ export default function Session() {
     ?.find(question => question.id === selectedQuestionId)
 
   return (
-    <Fragment>
+    <Stack spacing={4}>
       <QuestionViewer
         question={selectedQuestion}
         userAnswers={userAnswers}
@@ -46,6 +47,6 @@ export default function Session() {
         userAnswersByQuestionId={userAnswers}
         onQuestionSelected={question => dispatch(sessionActions.questionSelected(question.id))}
       />
-    </Fragment>
+    </Stack>
   )
 }

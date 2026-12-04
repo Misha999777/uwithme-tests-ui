@@ -4,7 +4,7 @@ import MarkdownRenderer from './MarkdownRenderer'
 
 export default function MarkdownEditor({ value, onChange }) {
   return (
-    <div data-color-mode="light" className="mb-3">
+    <div data-color-mode="light">
       <MDEditor
         value={value}
         onChange={val => onChange(val ?? '')}
