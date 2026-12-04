@@ -2,7 +2,7 @@ import { useDispatch, useSelector } from 'react-redux'
 import { skipToken } from '@reduxjs/toolkit/query'
 import { useNavigate } from 'react-router-dom'
 import { Button, Card, CardHeader, IconButton, Table, TableBody, TableCell, TableHead, TableRow } from '@mui/material'
-import AddIcon from '@mui/icons-material/Add'
+import AddIcon from '@mui/icons-material/AddOutlined'
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined'
 
 import { selectTestId, testsActions } from '../../store/tests/testsSlice'

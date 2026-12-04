@@ -35,7 +35,7 @@ export default function Session() {
     ?.find(question => question.id === selectedQuestionId)
 
   return (
-    <Stack spacing={4}>
+    <Stack spacing={3}>
       <QuestionViewer
         question={selectedQuestion}
         userAnswers={userAnswers}

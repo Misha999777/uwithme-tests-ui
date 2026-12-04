@@ -1,6 +1,6 @@
 import { useEffect } from 'react'
 
-import { Outlet, useLocation, useNavigate } from 'react-router-dom'
+import { Navigate, Outlet, ScrollRestoration, useLocation, useNavigate } from 'react-router-dom'
 import { useSelector } from 'react-redux'
 import { Box, Container, Stack } from '@mui/material'
 
@@ -10,6 +10,8 @@ import { authService, hasAdminRole } from './service/authService'
 import LoadingIndicator from './components/common/LoadingIndicator'
 import Header from './components/navigation/Header'
 import Menu from './components/navigation/Menu'
+
+const ADMIN_PATHS = ['/admin', '/question', '/result']
 
 export default function App() {
   const navigate = useNavigate()
@@ -37,11 +39,16 @@ export default function App() {
     return <LoadingIndicator />
   }
 
+  if (!isAdmin && ADMIN_PATHS.includes(pathname)) {
+    return <Navigate to="/start" replace />
+  }
+
   return (
     <LoadingIndicator loading={isLoading}>
+      <ScrollRestoration />
       <Header />
-      <Container maxWidth="xl" sx={{ py: 4 }}>
-        <Stack direction="row" spacing={4}>
+      <Container maxWidth="xl" sx={{ py: 3 }}>
+        <Stack direction="row" spacing={3}>
           {shouldShowMenu && <Menu />}
           <Box sx={{ flexGrow: 1, minWidth: 0 }}>
             <Outlet />

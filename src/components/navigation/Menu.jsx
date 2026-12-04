@@ -1,9 +1,11 @@
 import { useLocation } from 'react-router-dom'
 import { useDispatch, useSelector } from 'react-redux'
+import { skipToken } from '@reduxjs/toolkit/query'
 import { Box, Divider, Drawer, IconButton, Toolbar, useMediaQuery } from '@mui/material'
-import CloseIcon from '@mui/icons-material/Close'
+import CloseIcon from '@mui/icons-material/CloseOutlined'
 
 import { selectIsMenuOpened, testsActions } from '../../store/tests/testsSlice'
+import { useFetchTestsQuery } from '../../store/tests/testsApiSlice'
 import TestSelector from './TestSelector'
 import Timer from '../session/Timer'
 
@@ -15,6 +17,8 @@ export default function Menu() {
   const isDesktop = useMediaQuery(theme => theme.breakpoints.up('md'), { noSsr: true })
 
   const isMenuOpened = useSelector(selectIsMenuOpened)
+
+  useFetchTestsQuery(pathname === '/test' ? skipToken : undefined)
 
   const elements = pathname === '/test' ? <Timer /> : <TestSelector />
 

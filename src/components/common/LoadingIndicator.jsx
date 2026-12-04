@@ -10,7 +10,7 @@ export default function LoadingIndicator({ loading = true, children = null }) {
         open={loading}
         sx={{ color: 'common.white', zIndex: theme => theme.zIndex.modal + 1 }}
       >
-        <CircularProgress color="inherit" />
+        <CircularProgress color="inherit" aria-label="Завантаження" />
       </Backdrop>
     </Fragment>
   )

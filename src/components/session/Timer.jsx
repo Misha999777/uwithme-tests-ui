@@ -3,6 +3,7 @@ import { useEffect, useRef, useState } from 'react'
 import { useSelector } from 'react-redux'
 import { skipToken } from '@reduxjs/toolkit/query'
 import { Alert, Button, Card, CardContent, Snackbar, Stack, Typography } from '@mui/material'
+import DoneAllIcon from '@mui/icons-material/DoneAllOutlined'
 import TimerOutlinedIcon from '@mui/icons-material/TimerOutlined'
 
 import { useFetchTestSessionQuery, useSaveTestSessionMutation } from '../../store/session/sessionApiSlice'
@@ -62,6 +63,7 @@ export default function Timer() {
           <Button
             fullWidth
             variant="contained"
+            startIcon={<DoneAllIcon />}
             onClick={() => saveTestSession({ ...currentData, userAnswersByQuestionId: userAnswers })}
           >
             Закінчити тест

@@ -18,7 +18,8 @@ import {
   TextField,
   Typography
 } from '@mui/material'
-import ExpandMoreIcon from '@mui/icons-material/ExpandMore'
+import ExpandMoreIcon from '@mui/icons-material/ExpandMoreOutlined'
+import SaveIcon from '@mui/icons-material/SaveOutlined'
 
 import { selectQuestionId, selectTestId } from '../../store/tests/testsSlice'
 import { useFetchQuestionQuery, useSaveQuestionMutation } from '../../store/tests/testsApiSlice'
@@ -144,6 +145,7 @@ export default function Question() {
             <Button
               variant="contained"
               type="submit"
+              startIcon={<SaveIcon />}
             >
               Зберегти
             </Button>

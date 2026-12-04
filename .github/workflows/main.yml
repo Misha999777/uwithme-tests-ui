@@ -28,5 +28,6 @@ jobs:
         with:
           image-name: uwithme-tests-ui
           image-platform: linux/amd64,linux/arm64
+          dockerfile: docker/Dockerfile
           github-token: ${{ secrets.GITHUB_TOKEN }}
           custom-args: --provenance=false

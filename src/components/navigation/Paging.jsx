@@ -1,5 +1,5 @@
 import { Button, Chip, Stack } from '@mui/material'
-import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
+import ArrowForwardIcon from '@mui/icons-material/ArrowForwardOutlined'
 
 export default function Paging({ result, questions, selectedQuestion, userAnswersByQuestionId, onQuestionSelected }) {
 

@@ -2,13 +2,13 @@ import { Fragment, useEffect, useState } from 'react'
 
 import { useDispatch, useSelector } from 'react-redux'
 import { skipToken } from '@reduxjs/toolkit/query'
-import { useNavigate } from 'react-router-dom'
 import { Button, Card, CardContent, CardHeader, Stack, TextField } from '@mui/material'
+import AddIcon from '@mui/icons-material/AddOutlined'
 import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined'
+import SaveIcon from '@mui/icons-material/SaveOutlined'
 
 import { selectTestId, testsActions } from '../../store/tests/testsSlice'
 import { useDeleteTestMutation, useFetchTestQuery, useSaveTestMutation } from '../../store/tests/testsApiSlice'
-import { hasAdminRole } from '../../service/authService'
 import QuestionList from './QuestionList'
 import TestSessionList from './ResultList'
 
@@ -42,7 +42,6 @@ function validate({ name, questionsNumber, durationMinutes }) {
 
 export default function Test() {
   const dispatch = useDispatch()
-  const navigate = useNavigate()
 
   const selectedTestId = useSelector(selectTestId)
 
@@ -59,14 +58,11 @@ export default function Test() {
   const isValid = Object.values(errors).every(error => !error)
 
   useEffect(() => {
-    if (!hasAdminRole()) {
-      navigate('/start')
-    }
     setName(currentData?.name ?? '')
     setQuestionsNumber(currentData?.questionsNumber ?? '')
     setDurationMinutes(currentData?.durationMinutes ?? '')
     setShowErrors(false)
-  }, [currentData, navigate])
+  }, [currentData])
 
   return (
     <Stack spacing={3}>
@@ -103,6 +99,7 @@ export default function Test() {
             <Stack direction="row" spacing={2}>
               <Button
                 variant="contained"
+                startIcon={selectedTestId ? <SaveIcon /> : <AddIcon />}
                 onClick={() => {
                   setShowErrors(true)
                   if (!isValid) {
